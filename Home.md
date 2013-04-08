@@ -1,4 +1,3 @@
-Welcome to the PellMon wiki!
+Screenshot:
 
-screenshot:
 ![screenscot](https://raw.github.com/motoz/PellMon/master/screenshot.png)
