@@ -17,9 +17,14 @@ chomp($type);
 $rrd->add_source($rrdfile, $source => $type);
 ```
 
-run as eg:
+run as eg: 
+```
 perl addsource.pl rrd.db newdataset GAUGE
-
+```
+or
+```
+perl addsource.pl rrd.db newdataset COUNTER
+```
 "newdataset" will be added as the last dataset in the RRD
 
 
