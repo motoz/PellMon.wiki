@@ -31,10 +31,6 @@ Or
 
 `df -h`
 
-Create a directory for the PellMon rrd-database.
-
-`sudo mkdir /mnt/ramdisk/pellmon`
-
 Last step is to configure pellmon to use the rrd-database on the ramdisk:
 
 `nano /etc/pellmon/pellmon.conf`
@@ -45,7 +41,7 @@ Change the _database_ property:
 
 To:
 
-`database = /mnt/ramdisk/pellmon/rrd.db`
+`database = /mnt/ramdisk/rrd.db`
 
 Finally tell PellMon where to persist the rrd-database when stopping PellMon by removing the hash in front of:
 
