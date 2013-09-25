@@ -1,8 +1,6 @@
-Guide written by Steen Andreassen:
+Guide written by Steen Andreassen.
 
-A SD-card have a limit number of writecycles, so if a RRD-database is put on the SD-card, it will wear out very fast.
-
-This guide will help you create a ramdisk on the Raspberry Pi.
+A SD-card have a limit number of writecycles, so if a RRD-database is put on the SD-card, it will wear out very fast. This guide will help you create a ramdisk on the Raspberry Pi.
 
 First, create a mountpoint for our new ramdisk:
 
