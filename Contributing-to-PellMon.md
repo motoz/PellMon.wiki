@@ -1,7 +1,7 @@
 # Contributing to PellMon
 
 ## Getting set up
-Clone the project
+Start out by cloning the project and then:
 
 * `cd src`
 * `cp pellmon.conf.in pellmon.conf`
