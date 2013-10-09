@@ -2,6 +2,10 @@
 
 [How to add a new dataset to an existing rrd database](wiki/How to add a new dataset to an existing rrd database)
 
-###obligatory screenshot
+The pellmonweb user interface can be testdriven at [pythonanywhere.com](http://motoz.pythonanywhere.com), pellmonsrv is not running so there is only testdata showing. 
+
+[Contributing to PellMon](wiki/Contributing to PellMon)
+
+##obligatory screenshot
 ![screenscot](https://raw.github.com/motoz/PellMon/master/screenshot.png)
 
