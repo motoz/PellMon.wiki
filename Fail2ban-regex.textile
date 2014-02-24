@@ -2,15 +2,12 @@ This is one way to configure fail2ban to bann "failed login" to pellmon.
 the regex:
 
 code: pellmon-auth.conf:
-
-# Fail2Ban configuration file
+<pre><code># Fail2Ban configuration file
 #
 # Author: Cyril Jaquier
 #
 # $Revision$
 #
-
-
 [Definition]
 
 # Option:  failregex
@@ -20,25 +17,24 @@ code: pellmon-auth.conf:
 #          (?:::f{4,6}:)?(?P<host>[\w\-.^_]+)
 # Values:  TEXT
 
-
 failregex = ^.*Login failed from <HOST>,
 
 # Option:  ignoreregex
 # Notes.:  regex to ignore. If this regex matches, the line is ignored.
 # Values:  TEXT
-#
-ignoreregex = 
+
+ignoreregex = </code></pre>
+
 
 input to the jail.conf:
 
-[apache-Pellmon]
+<pre><code>[apache-Pellmon]
 
 enabled  = true
 port     = http,https,8081
 filter   = pellmon-auth
 logpath  = /usr/local/var/log/pellmonweb*/*error.log
 maxretry = 3
-bantime  = 84600
+bantime  = 84600</code></pre>
 
 You may adjust the logpath so it suites your config.
-
