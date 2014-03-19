@@ -1,3 +1,5 @@
+[How to install PellMon](wiki/How to install PellMon)
+
 [How to upgrade PellMon](wiki/How to upgrade PellMon)
 
 [How to set up ramdisk for the rrd database on a Rasperry Pi](wiki/How to set up ramdisk for the rrd database on a Rasperry Pi)
