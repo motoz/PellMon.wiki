@@ -1,4 +1,4 @@
-### The safe way to upgrade a system installation of pellmon goes like this:
+### The safe way to upgrade a system installation of PellMon goes like this:
 
 1. Take a copy of the settings file /etc/pellmon/pellmon.conf
 2. Remove the old installation by executing 'sudo make uninstall' from the old source checkout. 
