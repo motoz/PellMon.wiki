@@ -23,7 +23,7 @@ failregex = ^.*Login failed from <HOST>,
 # Notes.:  regex to ignore. If this regex matches, the line is ignored.
 # Values:  TEXT
 
-ignoreregex = </code></pre>
+ignoreregex = </pre>
 
 
 input to the jail.conf:
@@ -35,6 +35,6 @@ port     = http,https,8081
 filter   = pellmon-auth
 logpath  = /usr/local/var/log/pellmonweb*/*error.log
 maxretry = 3
-bantime  = 84600</code></pre>
+bantime  = 84600</pre>
 
 You may adjust the logpath so it suites your config.
