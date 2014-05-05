@@ -1,0 +1,47 @@
+## Configure PellMon for use with _any_ pellet burner
+
+By default PellMon comes with the _ScotteCom_ plugin enabled for use with a NBE scotte/woody burner, follow this guide to configure PellMon for use with any other burner.
+
+The replacement for _ScotteCom_ is called _PelletCalc_. _PelletCalc_ monitors feeder auger revolutions and provides the necessary parameters needed to be able to calculate _power_kW_ and _feeder_time_. The feeder auger revolutions are read from a data _Item_ that has to be provided by another plugin. At the moment there are two possible ways to count feeder auger revolutions: the hardware specific _RaspberryGPIO_ plugin and the generic _OWFS_ plugin. Both reads the signal from a switch that is arranged to output one or several pulses for every feeder auger revolution.
+
+
+### Open the configuration file 
+`/etc/pellmon/pellmon.conf` with a text editor.
+Look for the section named `[enabled_plugins]`
+###1. Disable _Scottecom_
+`#p01 = ScotteCom`
+###2. Enable _PelletCalc_
+`p07 = PelletCalc`
+###3. Enable raspberryGPIO
+p03 = RaspberryGPIO
+
+###4. Configure the _RaspberryGPIO_ plugin
+
+Look for the section named `[plugin_RaspberryGPIO]` and set an available GPIO, eg pin 15, to function as a counter and create an _Item_ to hold the counter value:
+<pre>[plugin_RaspberryGPIO]
+gpio22_function = counter
+gpio22_item = feedercounter
+gpio22_pin = 15
+</pre> 
+
+###5. Configure the _PelletCalc_ plugin
+Look for the section named `[plugin_PelletCalc]` and configure it to read feader auger revolution count from the _Item_ provided by _RaspberryGPIO_:
+<pre>[plugin_PelletCalc]
+counter = feedercounter
+</pre>
+
+Alternatively a onewire sensor can be used to count feeder auger revolutions. The _OWFS_ plugin has special support for the DS2406 onewire I/O chip to use it as a counter by utilizing it's build in latch. The latch makes it possible to see short pulses even though the input is read every 5 seconds at best. 
+
+### Enable _OWFS_
+<pre> [enabled_plugins]
+p05 = OWFS
+</pre>
+### Configure _OWFS_
+You need to have the owserver up and running, the _OWFS_ plugin talks directly to the owserver and not to the fuse-mounted filesystem view of the onewire network. 
+<pre>[plugin_OWFS]
+ow1_item = feedercounter
+ow1_path = uncached/12.8D3E7D000000/sensed.A
+ow1_type = COUNTER
+ow1_latch = uncached/12.8D3E7D000000/latch.A
+</pre>
+Note that the path is just an example, `12.8D3E7D000000` needs to be replaced with the correct path to the DS2406 sensor. The `uncached` path is used to provide an up to date value, otherwise pulses could be missed due to owserver internal caching. 
