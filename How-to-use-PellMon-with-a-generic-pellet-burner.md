@@ -24,12 +24,6 @@ gpio22_item = feedercounter
 gpio22_pin = 15
 </pre> 
 
-###5. Configure the _PelletCalc_ plugin
-Look for the section named `[plugin_PelletCalc]` and configure it to read feader auger revolution count from the _Item_ provided by _RaspberryGPIO_:
-<pre>[plugin_PelletCalc]
-counter = feedercounter
-</pre>
-
 Alternatively a onewire sensor can be used to count feeder auger revolutions. The _OWFS_ plugin has special support for the DS2406 onewire I/O chip to use it as a counter by utilizing it's build in latch. The latch makes it possible to see short pulses even though the input is read every 5 seconds at best. 
 
 ### Enable _OWFS_
@@ -45,3 +39,18 @@ ow1_type = COUNTER
 ow1_latch = uncached/12.8D3E7D000000/latch.A
 </pre>
 Note that the path is just an example, `12.8D3E7D000000` needs to be replaced with the correct path to the DS2406 sensor. The `uncached` path is used to provide an up to date value, otherwise pulses could be missed due to owserver internal caching. 
+
+###5. Configure the _PelletCalc_ plugin
+Look for the section named `[plugin_PelletCalc]` and configure it to read feader auger revolution count from the _Item_ provided by _RaspberryGPIO_:
+<pre>[plugin_PelletCalc]
+counter = feedercounter
+</pre>
+
+###6. Restart the server or reboot
+to activate changes
+
+###7. Measure the feeder auger speed and capacity
+And write the measured values to the _PelletCalc_ settings **Feeder 6 Min Capacity**`feeder_capacity` and **Feeder Rev Per 6 Min**`feeder_rp6m` by using the web interface or the command line interface.
+
+###READY!
+You now have pellet consumption logging up and running. If you'd like to have some pretty temperature graphs on top of that you can add as many onewire temperature sensors as you like and read them with the _OWFS_ plugin
