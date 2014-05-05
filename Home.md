@@ -1,3 +1,5 @@
+Pages:
+
 [How to install PellMon](wiki/How to install PellMon)
 
 [How to upgrade PellMon](wiki/How to upgrade PellMon)
@@ -6,7 +8,7 @@
 
 [How to add a new dataset to an existing rrd database](wiki/How to add a new dataset to an existing rrd database)
 
-The pellmonweb user interface can be testdriven at [pythonanywhere.com](http://motoz.pythonanywhere.com), pellmonsrv is not running so there is only testdata showing. 
+[Use PellMon with _any_ pellet burner] (wiki/How to use PellMon with a generic pellet burner)
 
 [Contributing to PellMon](wiki/Contributing to PellMon)
 
