@@ -8,8 +8,7 @@
 
 **4.** Check that you have all listed dependencies installed, there might be additions. 
 
-**5.** Follow the **System Installation** section in the [README](https://github.com/motoz/PellMon
-/blob/master/README.md) file
+**5.** Follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
 
 **6.** Open the new configuration file  /etc/pellmon/pellmon.conf and compare it to the saved copy of your configuration. Sometimes quite a lot happens in the configuration file, so it's best to use the new one and transfer your configurations to the new one from the copy, but when there are no new additions you can just move your copy back in place.
 
