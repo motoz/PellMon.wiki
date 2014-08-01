@@ -2,13 +2,17 @@
 Install the all dependencies listed in the README file:
 `sudo apt-get install rrdtool python-serial python-cherrypy3 python-dbus python-mako python-gobject python-simplejson python-dateutil autoconf`
 
-## Optional dependency:
-`python-ws4py` enables live view of data in pellmonweb. Install with `sudo apt-get install python-ws4py`, or install from the python package index if it's not packaged by your distribution. For instance the current debian-wheezy based raspbian does not have it yet. PellMon will still work if you skip this. 
-### Install pip, and use pip to install ws4py:
+## Optional dependency ws4py:
+Ws4py (web sockets for python) enables live updating of the system image, event log and parameter view in the PellMon webinterface. Ws4py is a relatively new library so it is not directly available in every distribution, for instance the current debian-wheezy based raspbian does not have it yet. If that is the case it can be installed from the python package index instead, by using the 'pip' utility.
+### Alternative 1: Install ws4py from the distribution package python-ws4py:
+<pre>sudo apt-get install python-ws4py
+</pre>
+### Alternative 2: Install pip, and use pip to install ws4py from the python package index:
 <pre>sudo apt-get install python-pip
 sudo pip install ws4py
 </pre>
-
+### Alternative 3: Don't install ws4py
+PellMon will still work (but you have to do a browser refresh to see updated values in the parameter view and in the event log)
 # 2. Get PellMon
 Get the master version in a zip file, and unpack it:
 <pre>wget https://github.com/motoz/PellMon/archive/master.zip
