@@ -29,4 +29,16 @@ port     = http,https,8081
 filter   = pellmon-auth
 logpath  = /usr/local/var/log/pellmonweb/error.log
 ```
-
+###Activate the new configuration by restarting pellmonweb and fail2ban:
+```
+sudo service pellmonweb restart
+sudo service fail2ban restart
+```
+###Test the configuration
+Try to login three times with wrong username and/or password then you should become blocked for 10 minutes.
+Check the fail2ban log:
+```
+tail /var/log/fail2ban.log
+2014-08-12 14:27:46,500 fail2ban.jail   : INFO   Jail 'Pellmon' started
+2014-08-12 14:28:52,063 fail2ban.actions: WARNING [Pellmon] Ban 192.168.1.101
+```
