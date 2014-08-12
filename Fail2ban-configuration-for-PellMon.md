@@ -1,4 +1,4 @@
-How to use fail2ban to block repeated login attempts to PellMon.
+Use fail2ban to block repeated login attempts to PellMon.
 
 ###Install fail2ban
 `sudo apt-get install fail2ban`
