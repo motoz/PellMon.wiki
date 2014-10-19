@@ -1,4 +1,4 @@
-An apache reverse proxy for pellmon on ip 192.168.1.101, with basic authentication added can look something like this:
+An apache reverse proxy for pellmon on ip 192.168.1.101:8081, with basic authentication added can look something like this:
 
     <Location /pellmon>
       ProxyPass  http://192.168.1.101:8081/pellmon
@@ -21,6 +21,7 @@ You need to have the apache modules proxy_http and proxy_wstunnel enabled.
 In this configuration PellMon is configured with a webroot of /pellmon to allow for other sites on apache. 
 
     [conf]
+    port = 8081
     webroot = /pellmon
 
 Create the password file (AuthUserFile) with `htpasswd`
