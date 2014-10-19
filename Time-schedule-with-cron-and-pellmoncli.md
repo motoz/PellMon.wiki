@@ -1,5 +1,3 @@
-# Time schedule with cron and pellmoncli
-
 Pellmon's command line interface pellmoncli.py can be used together with cron to automatically start and stop a scotte burner and change settings on a time schedule. 
 
 In this example, the burner is running between 6 and 10 on weekdays and between 8 and 12 on weekends and additionally between 16 and 20 every day.
