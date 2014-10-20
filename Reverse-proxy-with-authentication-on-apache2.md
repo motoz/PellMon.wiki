@@ -28,4 +28,4 @@ Create the password file (AuthUserFile) with `htpasswd`
 
 An exeption to the authentication is added for the websocket path because some browsers doesn't handle authentication on websockets. 
 
-(This works for me on apache 2.4.7, the proxy_wstunnel module is only available on quit new apache versions)
+(This works for me on apache 2.4.7, the proxy_wstunnel module is only available on quite new apache versions)
