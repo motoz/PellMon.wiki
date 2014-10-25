@@ -19,6 +19,8 @@ Get the master version in a zip file, and unpack it:
 unzip master.zip
 cd PellMon-master
 </pre>
+Note that the wget command will not overwrite any file that you already have preset. If you already have a file called 'master.zip' and try to download it again (as when you upgrade for instance) the new version will be called master.zip.1, or if that also exists master.zip.2 and so on. Make sure you unzip the correct file.
+
 Then follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
 
 # 3. Configuration
