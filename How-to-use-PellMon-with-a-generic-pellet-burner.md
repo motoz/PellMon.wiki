@@ -4,6 +4,8 @@ By default PellMon comes with the _ScotteCom_ plugin enabled for use with a NBE 
 
 The replacement for _ScotteCom_ is called _PelletCalc_. _PelletCalc_ monitors feeder auger revolutions and provides the necessary parameters needed to be able to calculate _power_kW_ and _feeder_time_. The feeder auger revolutions are read from a data _Item_ that has to be provided by another plugin. At the moment there are two possible ways to count feeder auger revolutions: you can use the hardware specific _RaspberryGPIO_ plugin _or_ the generic _OWFS_ plugin. Both reads the signal from a switch that you arrange to output one or several pulses for every feeder auger revolution.
 
+[[images/augercounter.jpg]]
+
 ### 1. Open the configuration file 
 `/etc/pellmon/pellmon.conf` with a text editor.
 Look for the section named `[enabled_plugins]`
