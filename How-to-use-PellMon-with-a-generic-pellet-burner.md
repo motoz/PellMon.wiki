@@ -2,7 +2,12 @@
 
 By default PellMon comes with the _ScotteCom_ plugin enabled for use with a NBE scotte/woody burner, follow this guide to configure PellMon for use with any other burner.
 
-The replacement for _ScotteCom_ is called _PelletCalc_. _PelletCalc_ monitors feeder auger revolutions and provides the necessary parameters needed to be able to calculate _power_kW_ and _feeder_time_. The feeder auger revolutions are read from a data _Item_ that has to be provided by another plugin. At the moment there are two possible ways to count feeder auger revolutions: you can use the hardware specific _RaspberryGPIO_ plugin _or_ the generic _OWFS_ plugin. Both reads the signal from a switch that you arrange to output one or several pulses for every feeder auger revolution.
+The replacement for _ScotteCom_ is called _PelletCalc_. _PelletCalc_ monitors the feeder auger and supplies the parameters feeder_time and feeder_capacity which need to be logged to the database to provide data for calculation of pellet usage. 
+
+_PelletCalc_ has two modes of operation: _Counter_ mode and _Timer_ mode.
+
+#Counter mode
+In _Counter_ mode _PelletCalc_ provides the necessary parameters needed to be able to calculate _power_kW_ and _feeder_time_ from the auger revolution count. The auger revolutions are read from a data _Item_ that has to be provided by another plugin. At the moment there are two possible ways to count feeder auger revolutions: you can use the hardware specific _RaspberryGPIO_ plugin _or_ the generic _OWFS_ plugin. Both reads the signal from a switch that you arrange to output one or several pulses for every feeder auger revolution.
 
 [[images/augercounter.jpg]]
 
@@ -63,3 +68,20 @@ And write the measured values to the _PelletCalc_ settings **Feeder 6 Min Capaci
 
 ###READY!
 You now have pellet consumption logging up and running. If you'd like to have some pretty temperature graphs on top of that you can add as many onewire temperature sensors as you like and read them with the _OWFS_ plugin
+
+#Timer mode
+In _Timer_ mode _PelletCalc_ needs to be provided with the auger running time directly, instead of calculating it from auger revolution count. The RaspberryGPIO plugin can be configured to make a gpio pin act as a timer, ie. reading the timer will return the cumulative time in seconds the input has been in it's _active_ state. A simple way to interface from the auger motor to the raspberry input is to use a suitable transformer connected to the motor main suppy, which drives a relay connected between the gpio input and earth.
+
+### _RaspberryGPIO_ configuration
+Look for the section named `[plugin_RaspberryGPIO]`. Set an available GPIO, eg pin 15, to function as a timer and create an _Item_ called _feedertimer_ to hold the value:
+<pre>[plugin_RaspberryGPIO]
+gpio22_function = timer
+gpio22_item = feedertimer
+gpio22_pin = 15
+</pre>
+
+###_PelletCalc_ configuration
+Look for the section named `[plugin_PelletCalc]` and configure it to read feader run time from the item _feedertimer_ as provided by _RaspberryGPIO_:
+<pre>[plugin_PelletCalc]
+timer = feedertimer
+</pre>
