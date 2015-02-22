@@ -1,6 +1,7 @@
 # A collection of examples using the calculate plugin
 
-1) Detection of failed circulation pump, with a warm water valve automatically controlling the temperature to the heaters
+1) Detection of failed circulation pump, with a warm water valve automatically controlling the temperature to the heaters.
+
 It uses if/then/else and local variables
 
 * heater_T is the temperature of warm water to the heaters
