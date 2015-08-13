@@ -16,7 +16,7 @@ An apache reverse proxy for pellmon on ip 192.168.1.101:8081, with basic authent
       ProxyPassReverse  ws://192.168.1.101:8081/pellmon/websocket
     </Location>
 
-You need to have the apache modules proxy_http and proxy_wstunnel enabled. 
+You need to have the apache modules `proxy_http` and `proxy_wstunnel` enabled. 
 
 In this configuration PellMon is configured with a webroot of /pellmon to allow for other sites on apache. 
 
@@ -28,4 +28,4 @@ Create the password file (AuthUserFile) with `htpasswd`
 
 An exeption to the authentication is added for the websocket path because some browsers doesn't handle authentication on websockets. 
 
-(This works for me on apache 2.4.7, the proxy_wstunnel module is only available on quite new apache versions)
+(This works for me on apache 2.4.7, the proxy_wstunnel module is only available on quite recent apache versions)
