@@ -35,6 +35,7 @@ gpio22_function = counter
 gpio22_item = feedercounter
 gpio22_pin = 15
 </pre>
+GPIO's cofigured as `input` or `counter` have the internal pullup resistor activated. This means that the switch shall connect the GPIO pin to ground when closed and leave the pin unconnected when open.
 
 ###Alternative B: use OWFS 
 
@@ -70,7 +71,7 @@ And write the measured values to the _PelletCalc_ settings **Feeder 6 Min Capaci
 You now have pellet consumption logging up and running. If you'd like to have some pretty temperature graphs on top of that you can add as many onewire temperature sensors as you like and read them with the _OWFS_ plugin
 
 #Timer mode
-In _Timer_ mode _PelletCalc_ needs to be provided with the auger running time directly, instead of calculating it from auger revolution count. The RaspberryGPIO plugin can be configured to make a gpio pin act as a timer, ie. reading the timer will return the cumulative time in seconds the input has been in it's _active_ state. A simple way to interface from the auger motor to the raspberry input is to use a suitable transformer connected to the motor main suppy, which drives a relay connected between the gpio input and earth.
+In _Timer_ mode _PelletCalc_ needs to be provided with the auger running time directly, instead of calculating it from auger revolution count. The RaspberryGPIO plugin can be configured to make a gpio pin act as a timer, ie. reading the timer will return the cumulative time in seconds the input has been in it's _active_ state. A simple way to interface from the auger motor to the raspberry input is to use a suitable transformer connected to the motor main suppy, which drives a relay connected between the gpio input and ground.
 
 ### _RaspberryGPIO_ configuration
 Look for the section named `[plugin_RaspberryGPIO]`. Set an available GPIO, eg pin 15, to function as a timer and create an _Item_ called _feedertimer_ to hold the value:
