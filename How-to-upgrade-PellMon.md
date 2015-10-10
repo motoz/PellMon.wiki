@@ -4,7 +4,7 @@
 
 **2.** Stop the daemons `sudo service pellmonweb stop` `sudo service pellmonsrv stop`
 
-**3.** Remove the old installation by executing `sudo make uninstall` from the old source checkout. 
+**3.** Remove the old installation by executing `sudo make uninstall` from the old source directory. 
 
 **4.** Download and unzip the new version (or `git pull origin master` if you have cloned the repository)
 
