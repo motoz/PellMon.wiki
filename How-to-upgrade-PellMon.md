@@ -8,7 +8,7 @@
 
 **4.** Download and unzip the new version (or `git pull origin master` if you have cloned the repository)
 
-**5.** Check that you have all listed dependencies installed, there might be additions. 
+**5.** Check that you have all dependencies listed in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file installed, there might be additions. 
 
 **6.** Follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
 
