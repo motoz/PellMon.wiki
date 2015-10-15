@@ -2,11 +2,11 @@ GMail has TLS login blocked by default for new accounts and every now and then t
 
 sample settings for gmail:
 
-[email]
-server=smtp.gmail.com:587
-username=xxxxx@gmail.com
-password=yyyyy
-from=zzzzz@mail.com
-to=aaaaa@gmail.com
-subject=PellMon status
-conditions=alarm
+    [email]
+    server=smtp.gmail.com:587
+    username=xxxxx@gmail.com
+    password=yyyyy
+    from=zzzzz@mail.com
+    to=aaaaa@gmail.com
+    subject=PellMon status
+    conditions=alarm
