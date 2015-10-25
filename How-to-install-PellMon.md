@@ -24,12 +24,25 @@ Note that the wget command will not overwrite any file that you already have pre
 Then follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
 
 # 3. Configuration
-Open the configuration file **/etc/pellmon/pellmon.conf** with any text editor, for instance nano, to configure PellMon:
-`sudo nano /etc/pellmon/pellmon.conf`
-The configuration file contains lots of comments and examples. The default configuration works as is for NBE pellet burners with a USB to serial adapter, so you might not have to change anything. 
+The configuration consists of several files:
+
+    /etc/pellmon/pellmon.conf
+    /etc/pellmon/conf.d/enabled_plugins
+    /etc/pellmon/conf.d/database.conf
+    /etc/pellmon/conf.d/webinterface.con
+    /etc/pellmon/conf.d/email.conf
+    /etc/pellmon/conf.d/plugins/<plugin_name>.conf
+
+Open the configuration files **/etc/pellmon/pellmon.conf** with any text editor, for instance nano, to configure PellMon:
+
+    sudo nano /etc/pellmon/pellmon.conf/database.conf
+    sudo nano /etc/pellmon/pellmon.conf/enabled_plugins.conf
+    sudo nano /etc/pellmon/pellmon.conf/plugins/scottecom.conf
+
+The configuration files contains lots of comments and examples. The default configuration works as is for NBE pellet burners with a USB to serial adapter, so you might not have to change anything. 
 
 # 4. Restart
 Restart pellmonsrv `sudo service pellmonsrv restart` and/or pellmonweb `sudo service pellmonweb restart` to activate the new configuration, or simply reboot.
 
 # 5. Finished
-Open the PellMon webinterface by visiting http://localhost:8081 in your browser. The port number can be changed in the configuration file if 8081 is unsuitable. 
+Open the PellMon webinterface by visiting http://localhost:8081 in your browser. The port number can be changed in the configuration file `webinterface.conf` if 8081 is unsuitable. 
