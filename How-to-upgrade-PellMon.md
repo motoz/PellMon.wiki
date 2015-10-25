@@ -19,7 +19,7 @@
 
 You can move back the old configuration (overwriting the new default configuration) from your backup made in step 1 with:
 
-    sudo cp -r pellmon_conf/pellmon/ /etc/pellmon/
+    sudo cp -r pellmon_conf/pellmon/ /etc/
 
 Step **3** can most often safely be skipped, it's just to make sure that when an installed file has been renamed/moved/deleted the old one won't be left on the system. 
 
