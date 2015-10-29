@@ -2,8 +2,8 @@
 
 **1.** Make a backup copy of the configuration files in /etc/pellmon/
 
-    mkdir pellmon_conf
-    cp -r /etc/pellmon/ pellmon_conf/
+    mkdir -p pellmon_conf_backup
+    cp -r /etc/pellmon/ pellmon_conf_backup/
 
 **2.** Stop the daemons `sudo service pellmonweb stop` `sudo service pellmonsrv stop`
 
@@ -15,11 +15,11 @@
 
 **6.** Follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
 
-**7.** Open the new configuration file  /etc/pellmon/pellmon.conf and compare it to the saved copy of your configuration. Sometimes quite a lot happens in the configuration file, so it's best to use the new one and transfer your configurations to the new one from the copy, but when there are no new additions you can just move your copy back in place.
+**7.** Open the new configuration files in /etc/pellmon/ and compare them to the saved copy of your configuration. Sometimes quite a lot happens in the configuration file, then it's best to use the new one and transfer your configurations from the backup copy, but when there are no new additions you can just move your copy back in place. In general PellMon should work with your old configuration file without changing it, but there might be new features described in the new configuration file. 
 
 You can move back the old configuration (overwriting the new default configuration) from your backup made in step 1 with:
 
-    sudo cp -r pellmon_conf/pellmon/ /etc/
+    sudo cp -r pellmon_conf_backup/pellmon/ /etc/
 
 Step **3** can most often safely be skipped, it's just to make sure that when an installed file has been renamed/moved/deleted the old one won't be left on the system. 
 
