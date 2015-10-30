@@ -21,7 +21,7 @@ PellMon will still work (but you have to do a browser refresh to see updated val
 If you will be using the OWFS plugin you need the `pyownet` python module. It is not yet packaged in debian so  you will have to get it from the python package index with pip:
 
     sudo apt-get install python-pip
-    sudo apt-get install pyownet
+    sudo pip install pyownet
 
 # 2. Get PellMon
 Get the master version in a zip file, and unpack it:
