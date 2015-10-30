@@ -12,8 +12,7 @@ In _Counter_ mode _PelletCalc_ provides the necessary parameters needed to be ab
 [[images/augercounter.jpg]]
 
 ### 1. Open the configuration file 
-`/etc/pellmon/pellmon.conf` with a text editor.
-Look for the section named `[enabled_plugins]`
+`/etc/pellmon/conf.d/enabled_plugins.conf` with a text editor.
 ###2. Disable _Scottecom_
 `#p01 = ScotteCom`
 ###3. Enable _PelletCalc_
@@ -23,9 +22,9 @@ Look for the section named `[enabled_plugins]`
 ####Alternative A: use RaspberryGPIO
 
 ####A.1 Enable raspberryGPIO
-<pre>[enabled_plugins]
-p03 = RaspberryGPIO
-</pre>
+
+    [enabled_plugins]
+    p03 = RaspberryGPIO
 
 ####A.2 Configure the _RaspberryGPIO_ plugin
 
