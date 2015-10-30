@@ -33,7 +33,7 @@ Or
 
 Last step is to configure pellmon to use the rrd-database on the ramdisk:
 
-`nano /etc/pellmon/pellmon.conf`
+`nano /etc/pellmon/conf.d/database.conf`
 
 Change the _database_ property:
 
