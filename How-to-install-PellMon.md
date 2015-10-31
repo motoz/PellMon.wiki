@@ -40,7 +40,7 @@ The configuration consists of several files:
     /etc/pellmon/pellmon.conf
     /etc/pellmon/conf.d/enabled_plugins
     /etc/pellmon/conf.d/database.conf
-    /etc/pellmon/conf.d/webinterface.con
+    /etc/pellmon/conf.d/webinterface.conf
     /etc/pellmon/conf.d/email.conf
     /etc/pellmon/conf.d/plugins/<plugin_name>.conf
 
