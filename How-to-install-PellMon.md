@@ -50,10 +50,15 @@ Open the configuration files with any text editor, for instance nano, to configu
     sudo nano /etc/pellmon/pellmon.conf/enabled_plugins.conf
     sudo nano /etc/pellmon/pellmon.conf/plugins/scottecom.conf
 
+or use the included configuration tool pellmonconf to edit the files in a webbrowser:
+
+    sudo pellmonconf 
+Open http://yourip:8083 with your web browser to view the configuration tool, quit with CTRL-C.
+
 The configuration files contains lots of comments and examples. The default configuration works as is for NBE pellet burners with a USB to serial adapter, so you might not have to change anything. 
 
 # 4. Restart
 Restart pellmonsrv `sudo service pellmonsrv restart` and pellmonweb `sudo service pellmonweb restart` to activate the new configuration, or simply reboot.
 
 # 5. Finished
-Open the PellMon webinterface by visiting http://localhost:8081 in your browser. The port number can be changed in the configuration file `webinterface.conf` if 8081 is unsuitable. 
+Open the PellMon webinterface by visiting http://localhost:8081 or http://yourip:8081 in your browser. The port number can be changed in the configuration file `webinterface.conf` if 8081 is unsuitable. 
