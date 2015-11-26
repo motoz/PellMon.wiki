@@ -12,7 +12,7 @@ In _Counter_ mode _PelletCalc_ provides the necessary parameters needed to be ab
 [[images/augercounter.jpg]]
 
 ### 1. Open the configuration file 
-`/etc/pellmon/conf.d/enabled_plugins.conf` with a text editor.
+`/etc/pellmon/conf.d/enabled_plugins.conf` with a text editor or use the `pellmonconf` tool to edit the file in your web browser.
 ###2. Disable _Scottecom_
 `#p01 = ScotteCom`
 ###3. Enable _PelletCalc_
