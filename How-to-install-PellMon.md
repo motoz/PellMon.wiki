@@ -61,4 +61,7 @@ The configuration files contains lots of comments and examples. The default conf
 Restart pellmonsrv `sudo service pellmonsrv restart` and pellmonweb `sudo service pellmonweb restart` to activate the new configuration, or simply reboot.
 
 # 5. Finished
-Open the PellMon webinterface by visiting http://localhost:8081 or http://yourip:8081 in your browser. The port number can be changed in the configuration file `webinterface.conf` if 8081 is unsuitable. 
+Open the PellMon webinterface by visiting http://localhost:8081 or http://yourip:8081 in your browser. The port number can be changed in the configuration file `webinterface.conf` if 8081 is unsuitable.
+
+# Then what?
+Check out the PellMon [wiki](https://github.com/motoz/PellMon/wiki) for tips and tricks. If you for instance run PellMon on a raspberry pi it's a good idea to setup a [ramdisk](https://github.com/motoz/PellMon/wiki/How-to-set-up-ramdisk-for-the-rrd-database-on-a-Rasperry-Pi) for the database do avoid wearing out the memory card. 
