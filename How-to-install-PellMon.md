@@ -1,7 +1,7 @@
 # 1. Get the dependencies
 Install the all dependencies listed in the README file:
     
-    sudo apt-get install rrdtool python-serial python-cherrypy3 python-dbus python-mako python-gobject python-simplejson python-dateutil autoconf`
+    sudo apt-get install rrdtool python-serial python-cherrypy3 python-dbus python-mako python-gobject python-simplejson python-dateutil autoconf
 
 ## Optional dependency ws4py:
 Ws4py (web sockets for python) enables live updating of the system image, event log and parameter view in the PellMon webinterface. Ws4py is a relatively new library so it is not directly available in every distribution, for instance the older debian-wheezy based raspbian does not have include it (the current debian-jessie based raspbian has it). If that is the case it can be installed from the python package index instead, by using the 'pip' utility.
