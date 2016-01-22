@@ -1,29 +1,43 @@
-# 1. Get the dependencies
+You can install PellMon in two ways, the easy and recommended way is to install the debian package (.deb file), but you can also install using the source code.
+
+# Install the deb package
+Download the .deb file from the latest release page: https://github.com/motoz/PellMon/releases/latest. The `gdebi` program can install all dependencies automatically so it is the recommended way to install the package. To install for example the 0.6.1 release:
+
+    gdebi pellmon_0.6.1-1_all.deb
+
+if the `gdebi` command is missing you can install it with: `sudo apt-get install gdebi-core`
+The optional dependency `ws4py` is not automatically installed, use the same method as described below in the *Install from source* section to install it. The same goes for `pyownet` if you are going to use the *owfs* plugin.
+
+PellMon is now installed, don't forget to check out the *Configuration* section below
+
+# Install from source
+
+## 1. Get the dependencies
 Install the all dependencies listed in the README file:
     
     sudo apt-get install rrdtool python-serial python-cherrypy3 python-dbus python-mako python-gobject python-simplejson python-dateutil autoconf
 
-## Optional dependency ws4py:
+### Optional dependency ws4py:
 Ws4py (web sockets for python) enables live updating of the system image, event log and parameter view in the PellMon webinterface. Ws4py is a relatively new library so it is not directly available in every distribution, for instance the older debian-wheezy based raspbian does not have include it (the current debian-jessie based raspbian has it). If that is the case it can be installed from the python package index instead, by using the 'pip' utility.
-### Alternative 1: Install ws4py from the distribution package python-ws4py:
+#### Alternative 1: Install ws4py from the distribution package python-ws4py:
 
     sudo apt-get install python-ws4py
 
-### Alternative 2: Install pip, and use pip to install ws4py from the python package index:
+#### Alternative 2: Install pip, and use pip to install ws4py from the python package index:
 
     sudo apt-get install python-pip
     sudo pip install ws4py
 
-### Alternative 3: Don't install ws4py
+#### Alternative 3: Don't install ws4py
 PellMon will still work (but you have to do a browser refresh to see updated values in the parameter view and in the event log)
 
-##Plugin dependencies
+### Plugin dependencies
 If you will be using the OWFS plugin you need the `pyownet` python module. It is not yet packaged in debian so  you will have to get it from the python package index with pip:
 
     sudo apt-get install python-pip
     sudo pip install pyownet
 
-# 2. Get PellMon
+## 2. Get PellMon
 Get the master version in a zip file, and unpack it:
 
     wget https://github.com/motoz/PellMon/archive/master.zip
@@ -34,7 +48,7 @@ Note that the wget command will not overwrite any file that you already have pre
 
 Then follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
 
-# 3. Configuration
+# Configuration
 The configuration consists of several files:
 
     /etc/pellmon/pellmon.conf
