@@ -1,4 +1,34 @@
-### The safe way to upgrade a system installation of PellMon goes like this:
+## Upgrade from a manual install to the binary package (deb file)
+Since version 0.6.1 PellMon is available as a .deb package, which is the recommended way to install. If you have done the manual installation from source code as described in the README, then  you must follow this procedure exactly to upgrade to a new version using the packaged .deb file. 
+
+**1.** Make a backup copy of the configuration files in /etc/pellmon/
+
+    mkdir -p pellmon_conf_backup
+    cp -r /etc/pellmon/ pellmon_conf_backup/
+
+**2.** Stop the daemons `sudo service pellmonweb stop` `sudo service pellmonsrv stop`
+
+**3.** Remove the old installation by executing `sudo make uninstall` from the old source directory, eg. PellMon-master. This **must** be done, otherwise the old code will be left in place and PellMon will not work at all. If you can't find the source code you used to install you have to download it again and do the `autgen.sh` and `configure` steps to be able to uninstall.
+
+**4.** Move the configuration files back in place:
+
+    sudo cp -r pellmon_conf_backup/pellmon/ /etc/
+
+**5.** Download the debian package from [https://github.com/motoz/PellMon/releases], for instance the v0.6.1 release from [https://github.com/motoz/PellMon/releases/download/v0.6.1/pellmon_0.6.1-1_all.deb]
+
+Install the file with the command:
+
+    gdebi pellmon_0.6.1-1_all.deb
+
+if the `gdebi` command is missing you can install it with: `sudo apt-get install gdebi-core`
+
+You will be asked if you want to use the package maintainers configuration files or if you want to use your own. You should choose to use your own, which is the default selection so you can press enter for all questions.
+
+PellMon is now upgraded.
+
+If you can't or don't want to use the binary package these are the old instructions:
+
+## Upgrade PellMon using source code:
 
 **1.** Make a backup copy of the configuration files in /etc/pellmon/
 
