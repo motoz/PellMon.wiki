@@ -11,7 +11,7 @@ You can download the .deb file from the releases page https://github.com/motoz/P
 
 Install the .deb file, for instance the 0.6.1 release:
 
-    gdebi pellmon_0.6.1-1_all.deb
+    sudo gdebi pellmon_0.6.1-1_all.deb
 
 The optional dependency `ws4py` is not automatically installed, use the same method as described below in the *Install from source* section to install it. The same goes for `pyownet` if you are going to use the *owfs* plugin.
 
