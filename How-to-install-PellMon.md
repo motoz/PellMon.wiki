@@ -1,11 +1,18 @@
 You can install PellMon in two ways, the easy and recommended way is to install the debian package (.deb file), but you can also install using the source code.
 
 # Install the deb package
-Download the .deb file from the latest release page: https://github.com/motoz/PellMon/releases/latest. The `gdebi` program can install all dependencies automatically so it is the recommended way to install the package. To install for example the 0.6.1 release:
+The `gdebi` program can install all dependencies automatically so it is the recommended way to install the package. If the `gdebi` command is missing you can install it with:
+
+    sudo apt-get install gdebi-core
+
+You can download the .deb file from the releases page https://github.com/motoz/PellMon/releases/latest with your browser, or in the terminal using this command (check that the link matches the release you want to download, the example is for release 0.6.1):
+
+    wget https://github.com/motoz/PellMon/releases/download/v0.6.1/pellmon_0.6.1-1_all.deb
+
+Install the .deb file, for instance the 0.6.1 release:
 
     gdebi pellmon_0.6.1-1_all.deb
 
-if the `gdebi` command is missing you can install it with: `sudo apt-get install gdebi-core`
 The optional dependency `ws4py` is not automatically installed, use the same method as described below in the *Install from source* section to install it. The same goes for `pyownet` if you are going to use the *owfs* plugin.
 
 PellMon is now installed, don't forget to check out the *Configuration* section below
