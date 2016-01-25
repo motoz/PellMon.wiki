@@ -18,7 +18,7 @@ Since version 0.6.1 PellMon is available as a .deb package, which is the recomme
 
 Install the file with the command:
 
-    gdebi pellmon_0.6.1-1_all.deb
+    sudo gdebi pellmon_0.6.1-1_all.deb
 
 if the `gdebi` command is missing you can install it with: `sudo apt-get install gdebi-core`
 
