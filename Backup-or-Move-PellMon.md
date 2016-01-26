@@ -1,4 +1,4 @@
-To keep all history and settings after reinstalling from a backup or otherwise moving to another computer these files need to retained from the original installation.
+To keep all history and settings after reinstalling from a backup or otherwise moving to another computer these files have to be copied from the original installation.
 
 ##PellMon 0.6.1 and newer installed from the debian package
 
@@ -6,7 +6,7 @@ RRD database:
     
     /var/lib/pellmon/rrd.db
 
-Or if you are using a ramdisk
+or if you are using a ramdisk:
 
     /var/lib/pellmon/nvrrd.db
 
@@ -20,7 +20,8 @@ Event log:
 
 Configuration files:
 
-    /etc/pellmon/pellmon.conf + all .conf files in all subdirectories of /etc/pellmon
+    /etc/pellmon/pellmon.conf
+    + all *.conf files in all subdirectories of /etc/pellmon
 
 In a default installation these are:
 
@@ -44,7 +45,7 @@ RRD database:
 
     /usr/local/var/lib/pellmon/rrd.db
 
-Or if you are using a ramdisk
+or if you are using a ramdisk:
 
     /usr/local/var/lib/pellmon/nvrrd.db
 
@@ -58,4 +59,5 @@ Event log:
 
 Configuration files (in default install, your config files could be different)
 
-    /etc/pellmon/pellmon.conf + all .conf files in all subdirectories of /etc/pellmon if they exist
+    /etc/pellmon/pellmon.conf 
+    + all .conf files in all subdirectories of /etc/pellmon if they exist
