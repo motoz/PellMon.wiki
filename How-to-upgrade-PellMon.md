@@ -1,5 +1,5 @@
 ## Upgrade from a manual install to the binary package (deb file)
-Since version 0.6.1 PellMon is available as a .deb package, which is the recommended way to install. If you have done the manual installation from source code as described in the README, then  you must follow this procedure exactly to upgrade to a new version using the packaged .deb file. 
+Since version 0.6.1 PellMon is available as a .deb package, which is the recommended way to install. If you have done the manual installation from source code as described in the README, then  you must follow this procedure exactly to upgrade to a new version using the packaged .deb file. The debian package is tested on raspbian jessie and ubuntu 14.04. Other distributions might require installing from source. The package does not install on raspbian wheezy.  
 
 **1.** Make a backup copy of the configuration files in /etc/pellmon/
 
