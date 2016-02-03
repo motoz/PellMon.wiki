@@ -9,8 +9,8 @@ Use fail2ban to block repeated login attempts to PellMon.
 
     [weblog]
     # optional pellmonweb logging
-    #accesslog = /usr/local/var/log/pellmonweb/access.log
-    errorlog = /usr/local/var/log/pellmonweb/error.log
+    #accesslog = /var/log/pellmonweb/access.log
+    errorlog = /var/log/pellmonweb/error.log
 
 ###Configure fail2ban
 Create a new file /etc/fail2ban/filter.d/pellmon-auth.conf with the contents:
@@ -19,13 +19,13 @@ Create a new file /etc/fail2ban/filter.d/pellmon-auth.conf with the contents:
     failregex = ^.*Login failed from <HOST>,
     ignoreregex = 
 
-Add this to /etc/fail2ban/jail.conf, make sure the port number and error log path matches with pellmon.conf:
+Add this to /etc/fail2ban/jail.conf, make sure the port number and error log path matches with your configuation in `/etc/pellmon/conf.d/webinterface.conf`:
 
     [Pellmon]
     enabled  = true
     port     = http,https,8081
     filter   = pellmon-auth
-    logpath  = /usr/local/var/log/pellmonweb/error.log
+    logpath  = /var/log/pellmonweb/error.log
 
 ###Activate the new configuration by restarting pellmonweb and fail2ban:
 
