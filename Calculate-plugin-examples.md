@@ -24,5 +24,9 @@ The plugin `silo_level` calculates the remaining amount of pellet by itself and 
 This script monitors the `magazine_content` parameter. If it's value has increased, the script writes the new value to the parameter `silo_reset_level`, which keeps the two in sync automatically. 
 
     [plugin_Calculate]
-    calc1_prog = 50000 oldlevel gdef if magazine_content get oldlevel grcl > then magazine_content get silo_reset_level set end magazine_content get oldlevel gsto
+    calc1_prog = 50000 oldlevel gdef
+     if magazine_content get oldlevel grcl > then
+        magazine_content get silo_reset_level set
+     end
+     magazine_content get oldlevel gsto
     calc1_taskcycle = 10
