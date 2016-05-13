@@ -1,3 +1,6 @@
+## Upgrade to a new version of the binary package (deb file)
+If you previously have installed a binary package (deb fil), upgrading is really simple. Just download the new deb file and install it with `sudo gdebi filename.deb`, eg. `sudo gdebi pellmon_0.7.0.beta1-1_all.deb`. If you have changed a configuration file (which you probably have), and the same file also has changes in the new version, you will be prompted what to do about it. Just press 'enter' to confirm that you want to keep you own version.
+
 ## Upgrade from a manual install to the binary package (deb file)
 Since version 0.6.1 PellMon is available as a .deb package, which is the recommended way to install. If you have done the manual installation from source code as described in the README, then  you must follow this procedure exactly to upgrade to a new version using the packaged .deb file. The debian package is tested on raspbian jessie and ubuntu 14.04. Other distributions might require installing from source. The package does not install on raspbian wheezy.  
 
