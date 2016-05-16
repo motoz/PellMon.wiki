@@ -1,6 +1,4 @@
-# Contributing to PellMon
-
-## Getting set up
+# Getting set up
 Start out by cloning the project, and switch to the `develop` branch
 
     git clone https://github.com/motoz/PellMon.git
@@ -19,7 +17,7 @@ Starting from version 0.7.0~beta1 the configure script has an option to set up e
 
 This creates a `src/pellmon.conf` configuration file, and a copy of the rest of the configuration files `src/conf.d/` in `src/conf.d.dev/`. The `conf.d.dev/` directory is ignored by git and can be freely modified to suit the development workflow with no risk of accidentally committing the development configuration. `src/dev_var/` is also created to hold the database and logfile normally placed in `/var/` or `/usr.local/var/`
 
-## Running the code
+# Run the code
 Both `pellmonsrv` and `pellmonweb` can be run directly or in daemon mode:
 
 Start the server as daemon:
@@ -52,7 +50,7 @@ Start the command line client in interactive mode (use tab completion to find ou
     
     ./pellmoncli -i
 
-## DBUS stuff
+# DBUS stuff
 Pellmoncli and pellmonweb uses DBUS to communicate with the server. By default they use the dbus session bus. It is a private bus created when the user signs in to a graphical session, which allows use without setting up any permissions. If you log in to a graphical desktop of any modern linux, you already have a DBUS session bus running so it just works.
 
 When running as a system daemon the init script starts the server with -D SYSTEM to make it use the system wide bus instead. The system bus needs to have permissions set up for the pellmonsrv system user by copying initscripts/pellmon_dbus.conf to /etc/dbus-1/system.d. 
@@ -81,3 +79,21 @@ Connect to the bus in another terminal
 
     source sessionid
 
+#Create a debian package
+It's quite easy to make a debian package from your own modifications to easy installing and uninstalling. The setup is that the required additional files for creating the package is in a separate branch named `debian` to keep the master branch "distro agnostic". To easily create the package the program `debmake` is utilized. The debmake tool is a bit picky about the naming of the project, it has to be all lowercase letters. This means that the default directory name you get when cloning PellMon won't work. Debmake also creats files in the parent directory of the pellmon directory, so it's best to have the pellmon source code in eg. pellmon-debian/pellmon/... to avoid cluttering the parent directory. You can create a separate clone of your pellmon repository to avoid mixing things up when creating the debian package, for instance like this:
+
+    #Pellmon project in ./PellMon
+    mkdir pellmon-debian
+    cd pellmon-debian
+    git clone ../Pellmon pellmon
+    cd pellmon
+    git fetch
+    git checkout your-feature-branch
+    git checkout debian
+    git merge your-feature-branch
+    src/makedeb.sh
+    cd ..
+
+Now you should have a brand new .deb file in the current directory. The version number in the name is defined in the first row of the configure.ac file, you can start by editing it to make it easier to keep track of whats installed. Eg. add ~alpha1 to the version you start with:
+
+    AC_INIT([PellMon], [0.7.0~alpha1])
