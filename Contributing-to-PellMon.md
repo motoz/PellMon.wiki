@@ -85,7 +85,7 @@ It's quite easy to make a debian package from your own modifications to easy ins
     #Pellmon project in ./PellMon
     mkdir pellmon-debian
     cd pellmon-debian
-    git clone ../Pellmon pellmon
+    git clone ../PellMon pellmon
     cd pellmon
     git fetch
     git checkout your-feature-branch
