@@ -5,7 +5,7 @@ The `gdebi` program can install all dependencies automatically so it is the reco
 
     sudo apt-get install gdebi-core
 
-You can download the .deb file from the releases page https://github.com/motoz/PellMon/releases/latest with your browser, or in the terminal using this command (check that the link matches the release you want to download, the example is for release 0.6.1):
+You can download the .deb file from the releases page https://github.com/motoz/PellMon/releases with your browser, or in the terminal using this command (check that the link matches the release you want to download, the example is for release 0.6.1):
 
     wget https://github.com/motoz/PellMon/releases/download/v0.6.1/pellmon_0.6.1-1_all.deb
 
