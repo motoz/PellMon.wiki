@@ -44,13 +44,13 @@ To interact with the database (or more exactly the collection of _items_) we imp
 
 Then we create a class for the new plugin, inheriting from the _protocols_ plugin class we imported. We override the _activate_ method so we can do something when this plugin is activated, and then call the original _activate_ immediately. 
 
-    class myplugin(protocols):
+    class Myplugin(protocols):
         def activate(self, conf, glob, db, *args, **kwargs):
             protocols.activate(self, conf, glob, db, *args, **kwargs)
 
-The *activate* method is called once on startup if the plugin is enable, so here we pull all initialization code for our plugin. We will create one item, which when written will push the value to pushover.net 
+The *activate* method is called once on startup if the plugin is enabled, so here we put all initialization code for our plugin. We will create one item, which when written will push the value to pushover.net 
 
-First we create the _item_ with id = _pushover_, initial value = -, and registers a lambda function (nameless function) that calls _self.push_ when someone writes to the _pushover_ item
+First we create the _item_ with id = _pushover_, initial value = -, and assign a lambda function (nameless function) to the _item_'s setter, which will call _self.push_ (ie. the _push_ method of the Myplugin class) when someone writes to the _pushover_ item
 
             i = Getsetitem('pushover', '-', setter = lambda item,value:self.push(item, value))
 
