@@ -6,3 +6,4 @@ The data readings in the image are normal text objects that that have been tagge
 
 [[images/tagging.png]]
 
+You might have to reload the web page in your browser (ctrl-F5 in chrome/firefox) to get the new system image, otherwise your browser might still be showing you the old one from it's cache. 
