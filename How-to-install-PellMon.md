@@ -5,55 +5,17 @@ The `gdebi` program can install all dependencies automatically so it is the reco
 
     sudo apt-get install gdebi-core
 
-You can download the .deb file from the releases page https://github.com/motoz/PellMon/releases with your browser, or in the terminal using this command (check that the link matches the release you want to download, the example is for release 0.6.1):
+You can download the .deb file from the releases page https://github.com/motoz/PellMon/releases with your browser, or in the terminal using this command (check that the link matches the release you want to download, the example is for release 0.7.0):
 
-    wget https://github.com/motoz/PellMon/releases/download/v0.6.1/pellmon_0.6.1-1_all.deb
+    wget https://github.com/motoz/PellMon/releases/download/v0.7.0/pellmon_0.7.0-1_all.deb
 
-Install the .deb file, for instance the 0.6.1 release:
+Install the .deb file, for instance the 0.7.0 release:
 
-    sudo gdebi pellmon_0.6.1-1_all.deb
+    sudo gdebi pellmon_0.7.0-1_all.deb
 
-The optional dependency `ws4py` is not automatically installed, use the same method as described below in the *Install from source* section to install it. The same goes for `pyownet` if you are going to use the *owfs* plugin.
+Some plugins have dependencies that are not installed by the .deb file. For instance `pyownet` that is used by the *owfs* plugin, and `xtea` that is used by the *NBEcom* plugin. Install them with `sudo pip install pyownet` and `sudo pip install xtea` if you are going to use the plugins.
 
-PellMon is now installed, don't forget to check out the *Configuration* section below
-
-# Install from source
-
-## 1. Get the dependencies
-Install the all dependencies listed in the README file:
-    
-    sudo apt-get install rrdtool python-serial python-cherrypy3 python-dbus python-mako python-gobject python-simplejson python-dateutil autoconf
-
-### Optional dependency ws4py:
-Ws4py (web sockets for python) enables live updating of the system image, event log and parameter view in the PellMon webinterface. Ws4py is a relatively new library so it is not directly available in every distribution, for instance the older debian-wheezy based raspbian does not have include it (the current debian-jessie based raspbian has it). If that is the case it can be installed from the python package index instead, by using the 'pip' utility.
-#### Alternative 1: Install ws4py from the distribution package python-ws4py:
-
-    sudo apt-get install python-ws4py
-
-#### Alternative 2: Install pip, and use pip to install ws4py from the python package index:
-
-    sudo apt-get install python-pip
-    sudo pip install ws4py
-
-#### Alternative 3: Don't install ws4py
-PellMon will still work (but you have to do a browser refresh to see updated values in the parameter view and in the event log)
-
-### Plugin dependencies
-If you will be using the OWFS plugin you need the `pyownet` python module. It is not yet packaged in debian so  you will have to get it from the python package index with pip:
-
-    sudo apt-get install python-pip
-    sudo pip install pyownet
-
-## 2. Get PellMon
-Get the master version in a zip file, and unpack it:
-
-    wget https://github.com/motoz/PellMon/archive/master.zip
-    unzip master.zip
-    cd PellMon-master
-
-Note that the wget command will not overwrite any file that you already have preset. If you already have a file called 'master.zip' and try to download it again (as when you upgrade for instance) the new version will be called master.zip.1, or if that also exists master.zip.2 and so on. Make sure you unzip the correct file.
-
-Then follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
+PellMon is now installed, but it needs some configuration work:
 
 # Configuration
 The configuration consists of several files:
@@ -78,11 +40,36 @@ Open http://yourip:8083 with your web browser to view the configuration tool, qu
 
 The configuration files contains lots of comments and examples. The default configuration works as is for NBE pellet burners with a USB to serial adapter, so you might not have to change anything. 
 
-# 4. Restart
+##Restart
 Restart pellmonsrv `sudo service pellmonsrv restart` and pellmonweb `sudo service pellmonweb restart` to activate the new configuration, or simply reboot.
 
-# 5. Finished
+##Finished
 Open the PellMon webinterface by visiting http://localhost:8081 or http://yourip:8081 in your browser. The port number can be changed in the configuration file `webinterface.conf` if 8081 is unsuitable.
 
 # Then what?
 Check out the PellMon [wiki](https://github.com/motoz/PellMon/wiki) for tips and tricks. If you for instance run PellMon on a raspberry pi it's a good idea to setup a [ramdisk](https://github.com/motoz/PellMon/wiki/How-to-set-up-ramdisk-for-the-rrd-database-on-a-Rasperry-Pi) for the database do avoid wearing out the memory card. 
+
+# Install from source
+
+## 1. Get the dependencies
+Install the all dependencies listed in the README file:
+    
+    sudo apt-get install rrdtool python-serial python-cherrypy3 python-dbus python-mako python-gobject python-simplejson python-dateutil python-ws4py python-crypto autoconf
+
+### Plugin dependencies
+If you are going to use the OWFS plugin you need the `pyownet` python module. It is not yet packaged in debian so  you will have to get it from the python package index with pip:
+
+    sudo apt-get install python-pip
+    sudo pip install pyownet
+
+## 2. Get PellMon
+Get the master version in a zip file, and unpack it:
+
+    wget https://github.com/motoz/PellMon/archive/master.zip
+    unzip master.zip
+    cd PellMon-master
+
+Note that the wget command will not overwrite any file that you already have preset. If you already have a file called 'master.zip' and try to download it again (as when you upgrade for instance) the new version will be called master.zip.1, or if that also exists master.zip.2 and so on. Make sure you unzip the correct file.
+
+Then follow the **System Installation** section in the [README](https://github.com/motoz/PellMon/blob/master/README.md) file
+
