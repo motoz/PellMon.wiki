@@ -95,4 +95,4 @@ That should be it, but more often than not code does not work on the first try. 
 ## How to use this plugin
 This plugin does not do much by itself, it pushes the value written to the _pushover_ item to pushover.net... You could use it togeter with the Customalarms plugin or the Calculate plugin to actually do something useful, or you can extend it by adding a thread that monitors other items and pushes a message on some specific condition. 
 
-##This example requires PellMon >= 0.7.0-beta7
+## This example requires PellMon >= 0.7.0
