@@ -79,7 +79,7 @@ Connect to the bus in another terminal
 
     source sessionid
 
-#Create a debian package
+# Create a debian package
 It's quite easy to make a debian package from your own modifications to easy installing and uninstalling. The setup is that the required additional files for creating the package is in a separate branch named `debian` to keep the master branch "distribution-agnostic". To easily create the package the program `debmake` is utilized. The debmake tool is a bit picky about the naming of the project, it has to be all lowercase letters. This means that the default directory name you get when cloning PellMon won't work. Debmake also creates files in the parent directory of the pellmon directory, so it's best to have the pellmon source code in eg. pellmon-debian/pellmon/... to avoid cluttering the parent directory. You can create a separate clone of your pellmon repository to avoid mixing things up when creating the debian package, for instance like this:
 
     #Pellmon project in ./PellMon
