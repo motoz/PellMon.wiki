@@ -47,7 +47,7 @@ The output state is available as a 0 or 1 by reading the output item. To get a f
     # The 'btn1text' script is executed when the item 'btn1_text' is read
     btn1text_readitem = btn1_text
 
-###RaspberryGPIO config
+### RaspberryGPIO config
 
 The _item_ **button1output** is created and connected to pin 7 in the _raspberryGPIO_ plugin, but it could also be eg a onewire output.
 
