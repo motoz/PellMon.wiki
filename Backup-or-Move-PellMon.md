@@ -1,6 +1,6 @@
 To keep all history and settings after reinstalling from a backup or otherwise moving to another computer these files have to be copied from the original installation.
 
-##PellMon 0.6.1 and newer installed from the debian package
+## PellMon 0.6.1 and newer installed from the debian package
 
 RRD database:
     
@@ -39,7 +39,7 @@ In a default installation these are:
     /etc/pellmon/conf.d/plugins/onewire.conf
     /etc/pellmon/conf.d/plugins/owfs.conf
 
-##Older version installed from source
+## Older version installed from source
 
 RRD database:
 
