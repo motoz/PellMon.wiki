@@ -37,7 +37,7 @@ Last step is to configure pellmon to use the rrd-database on the ramdisk:
 
 Change the _database_ property:
 
-`database = /usr/local/var/lib/pellmon/rrd.db`
+`database = /var/lib/pellmon/rrd.db`
 
 To:
 
@@ -45,7 +45,7 @@ To:
 
 Finally tell PellMon where to persist the rrd-database when stopping PellMon by removing the hash in front of:
 
-`persistent_db = /usr/local/var/lib/pellmon/nvrrd.db`
+`persistent_db = /var/lib/pellmon/nvrrd.db`
 
 Now restart PellMon
 
