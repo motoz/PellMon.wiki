@@ -21,6 +21,8 @@ Starting from version 0.7.0~beta1 the configure script has an option to set up e
 This creates a `src/pellmon.conf` configuration file, and a copy of the rest of the configuration files `src/conf.d/` in `src/conf.d.dev/`. The `conf.d.dev/` directory is ignored by git and can be freely modified to suit the development workflow with no risk of accidentally committing the development configuration. `src/dev_var/` is also created to hold the database and logfile normally placed in `/var/` or `/usr.local/var/`
 
 # Run the code
+If you have a system installation of pellmon running, now is the time to shut it down. You can't have two copies running at the same time. `sudo service pellmonweb stop` and `sudo service pellmonsrv stop`
+
 Both `pellmonsrv` and `pellmonweb` can be run directly or in daemon mode:
 
 Start the server as daemon:
