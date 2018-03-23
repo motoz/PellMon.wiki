@@ -7,6 +7,9 @@ Start out by cloning the project, and switch to the `develop` branch
 
 Pull requests are accepted only against the develop branch!
 
+Install the dependencies listed in [Readme](https://github.com/motoz/PellMon/blob/develop/README.md)
+Don't forget *Additional dependencies for building*
+
 To be able to rapidly test modifications it's most convenient to run the code directly from the source directory without installing it. The autotools based build system creates some files from their corresponding template files (files with a .in extension) when building the project, mostly to set up path info in the configuration files. This means that some files are missing without first running the ./configure and make steps. The normal ./configure step creates the configuration files in a way that they will need some manual modification to be able to run the code without installing it.
 
 Starting from version 0.7.0~beta1 the configure script has an option to set up everything to run directly from source with no further manual modification needed:
