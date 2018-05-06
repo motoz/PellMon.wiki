@@ -29,9 +29,9 @@ The configuration consists of several files:
 
 Open the configuration files with any text editor, for instance nano, to configure PellMon:
 
-    sudo nano /etc/pellmon/pellmon.conf/database.conf
-    sudo nano /etc/pellmon/pellmon.conf/enabled_plugins.conf
-    sudo nano /etc/pellmon/pellmon.conf/plugins/scottecom.conf
+    sudo nano /etc/pellmon/conf.d/database.conf
+    sudo nano /etc/pellmon/conf.d/enabled_plugins.conf
+    sudo nano /etc/pellmon/conf.d/plugins/scottecom.conf
 
 or use the included configuration tool pellmonconf to edit the files in a webbrowser:
 
