@@ -28,5 +28,5 @@ This script monitors the `magazine_content` parameter. If it's value has increas
      if magazine_content get oldlevel grcl > then
         magazine_content get silo_reset_level set
      end
-     magazine_content get oldlevel gsto
+     magazine_content get oldlevel gsto 1
     calc1_taskcycle = 10
